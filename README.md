@@ -1,4 +1,6 @@
-# Heyao Launcher（和姚启动器）
+﻿# Heyao Launcher（和姚启动器）
+
+![Build](https://github.com/heyao7080/HeyaoLauncher/actions/workflows/build.yml/badge.svg)
 
 一个基于 **PCL CE（Plain Craft Launcher 社区版）** 开源代码定制的个人 Minecraft 启动器。保留 PCL2 / PCL CE 的完整启动器功能，拥有独立的名称、图标、版本号、数据目录和更新策略，并针对个人使用做了一些体验修正（见下文）。
 

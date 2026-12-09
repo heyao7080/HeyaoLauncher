@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 编译启动器（win-x64）
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: 还原依赖
+        run: >
+          dotnet restore src/HeyaoLauncher/PCL.Launcher/PCL.Launcher.csproj
+          -p:Platform=x64
+
+      - name: 编译（Release / x64）
+        run: >
+          dotnet build src/HeyaoLauncher/PCL.Launcher/PCL.Launcher.csproj
+          -c Release -p:Platform=x64 --no-restore -bl:build.binlog
+
+      - name: 失败时上传编译日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-binlog
+          path: build.binlog
+          if-no-files-found: ignore
