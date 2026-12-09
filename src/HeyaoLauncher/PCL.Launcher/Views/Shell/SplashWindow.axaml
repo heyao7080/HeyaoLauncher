@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCL.UI.Controls"
+        x:Class="PCL.Views.Shell.SplashWindow"
+        Width="420"
+        Height="268"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        Background="Transparent"
+        Title="Heyao Launcher">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="SplashCardBackground" Color="#F7F7F8" />
+                    <SolidColorBrush x:Key="SplashTitleForeground" Color="#1B1B1F" />
+                    <SolidColorBrush x:Key="SplashSubtleForeground" Color="#8C8C94" />
+                    <LinearGradientBrush x:Key="SplashAccentBrush"
+                                         StartPoint="0%,50%"
+                                         EndPoint="100%,50%">
+                        <GradientStop Offset="0" Color="#004F8DFF" />
+                        <GradientStop Offset="0.5" Color="#4F8DFF" />
+                        <GradientStop Offset="1" Color="#004F8DFF" />
+                    </LinearGradientBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="SplashCardBackground" Color="#222226" />
+                    <SolidColorBrush x:Key="SplashTitleForeground" Color="#F2F2F5" />
+                    <SolidColorBrush x:Key="SplashSubtleForeground" Color="#8E8E96" />
+                    <LinearGradientBrush x:Key="SplashAccentBrush"
+                                         StartPoint="0%,50%"
+                                         EndPoint="100%,50%">
+                        <GradientStop Offset="0" Color="#005B9BFF" />
+                        <GradientStop Offset="0.5" Color="#5B9BFF" />
+                        <GradientStop Offset="1" Color="#005B9BFF" />
+                    </LinearGradientBrush>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <ui:MyDropShadow x:Name="ShadowHost"
+                     Color="#40000000"
+                     ShadowRadius="12"
+                     CornerRadius="10"
+                     CenterTransparent="True">
+        <Border x:Name="Card"
+                Margin="12"
+                CornerRadius="10"
+                ClipToBounds="True"
+                Background="{DynamicResource SplashCardBackground}">
+            <Grid RowDefinitions="*,Auto">
+                <StackPanel Grid.Row="0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="16">
+                    <Image x:Name="LogoImage"
+                           Width="88"
+                           Height="88"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapInterpolationMode="HighQuality"
+                           Source="avares://HeyaoLauncher/Assets/Images/icon.png" />
+                    <StackPanel HorizontalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontSize="21"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="0.5"
+                                   Foreground="{DynamicResource SplashTitleForeground}"
+                                   Text="Heyao Launcher" />
+                        <TextBlock x:Name="VersionText"
+                                   HorizontalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SplashSubtleForeground}"
+                                   Text="1.0.3" />
+                    </StackPanel>
+                </StackPanel>
+                <Border Grid.Row="1"
+                        Height="3"
+                        Margin="0"
+                        Background="{DynamicResource SplashAccentBrush}" />
+            </Grid>
+        </Border>
+    </ui:MyDropShadow>
+</Window>

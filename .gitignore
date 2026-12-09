@@ -1,0 +1,36 @@
+# 本仓库只收录源码，以下内容不提交
+/dist/
+/build-assets/
+/tools/
+/upstream/
+/repo/
+*.zip
+*.7z
+*.rar
+
+# 构建输出
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.dll
+*.exe
+
+# 便携数据（运行启动器后生成）
+/PCL/
+PCL/
+
+# IDE / 系统
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.swp
+Thumbs.db
+.DS_Store
+
+# 日志与临时文件
+*.log
+*.tmp
