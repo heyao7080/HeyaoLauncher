@@ -10,7 +10,9 @@
 
 ## 立即使用
 
-双击：
+不想自己编译？直接下载 **[最新发布包](https://github.com/heyao7080/HeyaoLauncher/releases/latest)**（`HeyaoLauncher-1.0.3-win-x64.zip`，解压即用）。
+
+自己编译后双击：
 
 ```
 dist\HeyaoLauncher\HeyaoLauncher.exe
