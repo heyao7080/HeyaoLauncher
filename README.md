@@ -10,7 +10,7 @@
 
 ## 立即使用
 
-不想自己编译？直接下载 **[最新发布包](https://github.com/heyao7080/HeyaoLauncher/releases/latest)**（`HeyaoLauncher-1.0.3-win-x64.zip`，解压即用）。
+不想自己编译？直接下载 **[最新发布包](https://github.com/heyao7080/HeyaoLauncher/releases/latest)**（`HeyaoLauncher-1.0.4-win-x64.zip`，解压即用）。
 
 自己编译后双击：
 
@@ -53,7 +53,7 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 | --- | --- | --- |
 | 产品名 | PCL CE / Plain Craft Launcher Community Edition | **Heyao Launcher** |
 | 程序集 / exe | `PCL.Launcher.exe` | `HeyaoLauncher.exe` |
-| 版本号 | 2.15.1（随上游） | **1.0.3**（独立版本线） |
+| 版本号 | 2.15.1（随上游） | **1.0.4**（独立版本线） |
 | 图标 | PCL CE 图标 | 自绘 H 字母图标（`tools/make_icon.py` 可重新生成） |
 | 窗口标题 / 标题栏 | PCL CE 标识 + CE 角标 | “Heyao Launcher”文字标识，隐藏 CE 角标 |
 | 关于页 | PCL CE 团队信息 | 保留原作者与社区署名，标注“基于 PCL CE %上游版本%” |

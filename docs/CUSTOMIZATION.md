@@ -216,7 +216,8 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 
 ## 4. 版本号规则
 
-- 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.3`。
+- 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.4`。
+- `1.0.4` 与 `1.0.3` 的最终构建**功能完全一致**，只把版本号 / tag / release 三者对齐（`v1.0.3` 的 tag 停在旧提交上，产物则来自更晚的提交）。今后的修复从 `1.0.4` 起算。
 - 需要同时改两处，否则关于页和更新比较会不一致：
   1. `src/HeyaoLauncher/PCL.Launcher/PCL.Launcher.csproj`：`<Version>`、`<AssemblyVersion>`、`<FileVersion>`、`<InformationalVersion>`
   2. `src/HeyaoLauncher/PCL.Launcher/Resources/metadata.json`：`version.base`、`version.code`（`upstream` 保持当前所基于的 PCL CE 版本）
