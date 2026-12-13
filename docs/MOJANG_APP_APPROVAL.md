@@ -112,3 +112,42 @@ POST https://api.minecraftservices.com/authentication/login_with_xbox
 
 - 构建时注入 `PCL_MS_CLIENT_ID` 环境变量只是把 client id 交给启动器，**不会**绕过 Mojang 的批准要求。
 - `Invalid app registration` 与账号本身无关：同一个账号在官方启动器 / 已批准的启动器里能正常登录，就说明账号没问题。
+
+## 8. 实际表单（AppID Review）逐项填写
+
+表单标题为 **AppID Review**，页头写明：新 AppID 申请与风险举报共用此表；应用名**不得包含** Mojang / Minecraft / Microsoft / Live / Xbox / Discord / Hypixel；**每周审核一次**，重复提交不会加速。
+
+| # | 字段 | 填什么 | 备注 |
+| --- | --- | --- | --- |
+| 1 | 已阅读 EULA 与 Usage Guidelines | **Yes** | 必选 Yes |
+| 2 | Contact Information（有效邮箱） | **必须填 Azure 门户里该应用所属账户的联系邮箱** | 微软会拿它去 Azure Portal 交叉核对，填错会被直接拒 |
+| 3 | 请求类型 | **New AppID for Approval** | |
+| 4 | Application Name | `Heyao Launcher` | 与 Azure「品牌与属性 → 名称」保持一致；不要出现 Minecraft / Mojang / Microsoft 等词 |
+| 5 | Application ID | `e580093e-5013-4bc9-bb92-c07c20b259f5` | 一次只填一个 |
+| 6 | Tenant ID | `98727361-1597-45af-aaf3-191a7cca5fb8` | 个人账户的默认目录也可以 |
+| 7 | Associated website or domain | `https://github.com/heyao7080/HeyaoLauncher` | **不要填 `api://<client id>`**——那是应用 ID URI，不是网站，会被视为无效 |
+| 8 | Justification | 见下方“Justification 模板” | 必填，没有有效理由的提交不予审核 |
+| 9 | Any other information | 见下方“补充信息模板” | 选填，建议填 403 原文与各链接 |
+
+### Justification 模板（英文，直接粘）
+
+> Heyao Launcher is a free, open-source launcher for Minecraft: Java Edition on Windows, forked from the open-source PCL CE project (Apache-2.0). Source and downloads: https://github.com/heyao7080/HeyaoLauncher
+>
+> Users sign in with their own Microsoft account through OAuth 2.0 (public client, PKCE with a loopback redirect `http://localhost`, device code flow as fallback), then the app calls `https://api.minecraftservices.com/authentication/login_with_xbox`, verifies ownership through `/entitlements/mcstore`, and only then launches the game. It does not bypass or disable authentication, ownership or licence checks in any way, and it has no telemetry, no advertising and no paid tiers.
+>
+> Without an approved AppID, sign-in fails with HTTP 403 `Invalid app registration`, so legitimate owners of the game cannot use this launcher at all.
+
+### 补充信息模板（英文，直接粘）
+
+> Error observed: POST https://api.minecraftservices.com/authentication/login_with_xbox →
+> 403 {"path":"/authentication/login_with_xbox","errorMessage":"Invalid app registration, see https://aka.ms/AppRegInfo for more information"}
+>
+> App registration configuration: public client (allowPublicClient = true), redirect URI http://localhost (loopback per RFC 8252), account type “Personal Microsoft accounts only” (authority /consumers), scopes XboxLive.signin + offline_access. The tenant ID is the default directory of a personal Microsoft account.
+>
+> Microsoft sign-in, user.auth.xboxlive.com and xsts.auth.xboxlive.com (relying party rp://api.minecraftservices.com/) all return 200; only the Minecraft-side app check fails.
+>
+> Privacy policy: https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/PRIVACY.md
+> Terms of use: https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/TERMS.md
+> Releases: https://github.com/heyao7080/HeyaoLauncher/releases
+>
+> No telemetry, no server-side user data; tokens are stored only on the user’s machine, encrypted with Windows DPAPI.
