@@ -44,11 +44,9 @@ public static class LauncherServiceRegistration
         UiServiceRegistration.Validate(services);
         services.AddInstanceCategories();
 
-        services.AddSingleton<IUpdatePolicy>(_ => kind switch
-        {
-            PlatformKind.Windows => new WindowsUpdatePolicy(),
-            _ => new ManualUpdatePolicy()
-        });
+        // 个人构建不提供应用内安装更新（单文件自包含发布，升级靠手动替换），
+        // 所有平台统一使用 ManualUpdatePolicy：按钮显示“打开下载页”，不进入下载 / 安装流程。
+        services.AddSingleton<IUpdatePolicy>(_ => new ManualUpdatePolicy());
         services.AddSingleton<IPlatformFontProvider>(_ => kind switch
         {
             PlatformKind.Windows => new WindowsFontProvider(),

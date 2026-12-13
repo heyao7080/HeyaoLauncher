@@ -1,4 +1,4 @@
-﻿# Heyao Launcher（和姚启动器）
+# Heyao Launcher（和姚启动器）
 
 ![Build](https://github.com/heyao7080/HeyaoLauncher/actions/workflows/build.yml/badge.svg)
 
@@ -57,9 +57,9 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 | 图标 | PCL CE 图标 | 自绘 H 字母图标（`tools/make_icon.py` 可重新生成） |
 | 窗口标题 / 标题栏 | PCL CE 标识 + CE 角标 | “Heyao Launcher”文字标识，隐藏 CE 角标 |
 | 关于页 | PCL CE 团队信息 | 保留原作者与社区署名，标注“基于 PCL CE %上游版本%” |
-| 自动更新 | 连接 PCL CE 更新服务器并自动替换 exe | **完全关闭**，不请求更新/公告服务器；升级方式为手动替换 |
+| 自动更新 | 连接 PCL CE 更新服务器并自动替换 exe | **完全关闭**，不请求更新/公告服务器；软件更新页只保留“当前平台暂不支持应用内安装更新，请前往发布页手动下载”与一个跳转发布页的按钮 |
 | 数据目录 | `%APPDATA%\PCLCE` 等 | `%APPDATA%\HeyaoLauncher` 等，便携数据仍在 `PCL` 子目录 |
-| 单实例 / RPC | `PCLCE` 锁与 `PCLCE_RPC` 管道 | `HeyaoLauncher` 锁与 `HeyaoLauncher_RPC` 管道 |
+| 单实例 / RPC | `PCLCE` 锁与 `PCLCE_RPC` 管道 | `HeyaoLauncher_RPC` 管道；单例锁**按数据目录隔离**，不同文件夹的多个版本可以同时运行 |
 | 遥测 | 可选（默认关闭） | **强制关闭**；不初始化 Sentry、不上报设备信息 |
 | “PCL CE 社区提示”卡片 | 启动页展示 | 已隐藏 |
 | 地区限制 | 中国大陆时区 + 系统地区命中时禁止版本下载/补全/整合包安装 | **已解除**，可正常下载与安装 |

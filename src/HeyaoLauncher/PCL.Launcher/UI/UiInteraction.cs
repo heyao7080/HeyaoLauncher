@@ -421,19 +421,6 @@ public sealed class UpdateUiBridge : IUpdateUi
         UiInteraction.RefreshDownloadButton(nameof(RefreshDownloadButton));
     }
 
-    public void UpdateSetupButton(string textKey, bool enabled, params object?[] args)
-    {
-        var page = PageSetupUpdate.Current
-            ?? PageRouter.CurrentPage as PageSetupUpdate;
-        if (page is null)
-        {
-            UiInteraction.WarnMissing(nameof(UpdateSetupButton), "SETUP");
-            return;
-        }
-
-        UiInteraction.RunOnUi(() => page.SetUpdateButton(textKey, enabled, args));
-    }
-
     public void ExitApplication(bool restart)
     {
         if (restart)

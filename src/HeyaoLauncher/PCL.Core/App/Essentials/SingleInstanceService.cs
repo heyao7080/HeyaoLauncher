@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -18,17 +19,31 @@ public sealed partial class SingleInstanceService
 {
     private static FileStream? _lockStream;
 
-    private static readonly string _PrimaryLockFilePath =
-        Path.Combine(Paths.State, "instance.lock");
+    /// <summary>
+    /// 单例锁按数据目录隔离：放在不同文件夹里的 Heyao Launcher（例如 1.0.3 与 1.0.4）可以同时运行，
+    /// 只有指向同一份数据目录的重复启动才会把参数转发给已有实例。键取数据目录完整路径的 SHA-256 前 8 位。
+    /// </summary>
+    private static string InstanceKey
+    {
+        get
+        {
+            var dataDirectory = Path.GetFullPath(Paths.Data)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                .ToLowerInvariant();
+            var hash = SHA256.HashData(Encoding.UTF8.GetBytes(dataDirectory));
+            return Convert.ToHexString(hash)[..8].ToLowerInvariant();
+        }
+    }
 
-    private static readonly string _PrimaryProcessIdFilePath =
-        Path.Combine(Paths.State, "instance.pid");
+    private static string PrimaryLockFilePath => Path.Combine(Paths.State, $"instance-{InstanceKey}.lock");
 
-    private static readonly string _FallbackLockFilePath =
-        Path.Combine(Paths.Temp, "instance.lock");
+    private static string PrimaryProcessIdFilePath =>
+        Path.Combine(Paths.State, $"instance-{InstanceKey}.pid");
 
-    private static readonly string _FallbackProcessIdFilePath =
-        Path.Combine(Paths.Temp, "instance.pid");
+    private static string FallbackLockFilePath => Path.Combine(Paths.Temp, $"instance-{InstanceKey}.lock");
+
+    private static string FallbackProcessIdFilePath =>
+        Path.Combine(Paths.Temp, $"instance-{InstanceKey}.pid");
 
     private static void _TryRpc(string processId, string content)
     {
@@ -44,7 +59,7 @@ public sealed partial class SingleInstanceService
     [LifecycleStart]
     private static void _Start()
     {
-        var primary = _TryAcquire(_PrimaryLockFilePath, _PrimaryProcessIdFilePath);
+        var primary = _TryAcquire(PrimaryLockFilePath, PrimaryProcessIdFilePath);
         switch (primary.Status)
         {
             case LockStatus.Duplicate:
@@ -70,7 +85,7 @@ public sealed partial class SingleInstanceService
             }
         }
 
-        var fallback = _TryAcquire(_FallbackLockFilePath, _FallbackProcessIdFilePath);
+        var fallback = _TryAcquire(FallbackLockFilePath, FallbackProcessIdFilePath);
         switch (fallback.Status)
         {
             case LockStatus.Duplicate:

@@ -214,6 +214,32 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 
 原因：创建符号链接需要 `SeCreateSymbolicLinkPrivilege`（管理员或 Windows 开发者模式），普通用户没有该权限。目录联接（`mklink /J`）在 NTFS 上不需要任何权限，因此作为首选回退方案；非 NTFS / 网络盘等极端情况下再退回复制。
 
+### 3.15 软件更新页：只留“前往发布页手动下载”（去掉 Mirror 酱 CDK）
+
+| 文件 | 改动 |
+| --- | --- |
+| `PCL.Launcher/Views/Pages/Setup/PageSetupUpdate.axaml`(.cs) | 整页重写：只显示当前版本、固定提示与“打开下载页”按钮；删掉更新通道 / 自动更新设置 / Mirror 酱 CDK 三行 |
+| `PCL.Launcher/ViewModels/Setup/PageSetupUpdateViewModel.cs` | 去掉通道切换、更新模式、CDK、检查更新与进度轮询，只保留 `CurrentVersionText` 与固定提示 |
+| `PCL.Launcher/Composition/LauncherServiceRegistration.cs` | `IUpdatePolicy` 在所有平台统一注册为 `ManualUpdatePolicy`（`SupportsInAppUpdate = false`） |
+| `PCL.Launcher.Core/Updates/UpdateUi.cs`、`PCL.Launcher/UI/UiInteraction.cs` | 删除不再使用的 `UpdateSetupButton` |
+| `PCL.Localization/Languages/*.axaml` | 删除 `Setup.Update.MirrorChyanCdk.*` 三个键 |
+
+为什么：个人构建是单文件自包含发布，升级方式为“下载整个 zip 手动替换”，应用内安装永远不可能成功；原页面却仍会连上游 PCL CE 的更新源、把 PCL CE 的版本当作“新版本”展示，点“下载并安装”也只会弹一句提示。现在页面固定显示：
+
+> 当前平台暂不支持应用内安装更新，请前往发布页手动下载。
+
+按钮打开 `https://github.com/heyao7080/HeyaoLauncher/releases/latest`（原先错误地指向 `PCL-Community/PCL2-CE` 的发布页）。
+
+### 3.16 单例锁按数据目录隔离（不同文件夹的多版本可同时运行）
+
+| 文件 | 改动 |
+| --- | --- |
+| `PCL.Core/App/Essentials/SingleInstanceService.cs` | 锁文件从全局的 `instance.lock` / `instance.pid` 改为 `instance-<hash>.lock` / `instance-<hash>.pid`，`<hash>` = 数据目录完整路径的 SHA-256 前 8 位 |
+
+原因：锁原本放在 `Paths.State`（Windows 上是 `%LOCALAPPDATA%\HeyaoLauncher`），是**全局**的。把 1.0.3 与 1.0.4 解压到不同文件夹后，启动任意一个都会因为“已有实例”把参数转发给正在运行的那个然后自己退出，表现就是“双击没反应 / 新版本启动不了”。改成按数据目录取键后，不同文件夹的副本互不干扰；同一文件夹里重复启动仍然只保留一个实例，并激活已有窗口。
+
+注意：`%APPDATA%\HeyaoLauncher\config.v1.json` 仍是各副本共享的跨版本配置，两个实例同时改设置会互相覆盖（最后写入者生效）。
+
 ## 4. 版本号规则
 
 - 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.4`。
@@ -247,6 +273,8 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 19. `PCL.Core/IO/Ini.cs`（无 BOM 写入）、`PCL.Launcher.Core/Launch/Run.cs` 的 `_ApplyLanguageSettings`（新版本语言自动中文；上游若改回 `Encoding.UTF8` 会重现“新版本启动英文”问题）
 20. `PCL.Launcher/Views/Pages/Download/InstallLoaderSelector.cs` 的 `AddVersionItems` / `CommitRows` / `CanExpand`（加载器卡片分批生成版本行、加载中也可展开）
 21. `PCL.Core/IO/Files.Sync.cs` 的 `CreateDirectoryLink`、`PCL.Launcher.Core/Minecraft/Library/Net.cs` 的 `_EnsureLabyModSymlink`（LabyMod 目录联接；上游改回 `CreateSymbolicLink` 会让无管理员权限的用户安装失败）
+22. `PCL.Launcher/Views/Pages/Setup/PageSetupUpdate.axaml(.cs)`、`ViewModels/Setup/PageSetupUpdateViewModel.cs`、`Composition/LauncherServiceRegistration.cs` 的 `IUpdatePolicy`（更新页是“手动下载”页；上游的通道 / CDK / 检查更新逻辑不要合并回来）
+23. `PCL.Core/App/Essentials/SingleInstanceService.cs` 的锁文件命名（`instance-<hash>.lock`；改回固定的 `instance.lock` 会让不同文件夹的多版本无法共存）
 
 合并后执行：
 
@@ -265,3 +293,5 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 - 下载：在“下载”页选择 26.3 后点击“开始下载”，正常进入资源索引与库文件下载，不再出现地区限制提示（验证后已清理测试安装）。
 - 联机：设置页出现“联机设置 / 联机大厅”，大厅公告从 `staticassets.naids.com` 正常加载，页面显示 Natayark 登录入口。
 - 登录：构建时通过环境变量注入客户端配置后，产物 `PCL.Core.dll` 中才会包含对应配置；公开仓库的源码不含任何密钥。
+- 更新页：设置 → 关于 → 软件更新只显示当前版本、“当前平台暂不支持应用内安装更新，请前往发布页手动下载”和“打开下载页”按钮；点击按钮打开本仓库的 `releases/latest`。
+- 单例：把同一个 exe 放到两个文件夹（模拟 1.0.3 / 1.0.4），可以同时启动两个窗口；同一个文件夹里再双击则只保留一个实例并激活已有窗口（`%LOCALAPPDATA%\HeyaoLauncher` 下会出现两个 `instance-<hash>.lock`）。
