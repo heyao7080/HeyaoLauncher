@@ -1,0 +1,114 @@
+# Mojang / Minecraft API 应用批准申请指南
+
+> 适用版本：1.0.5 及以后。文档更新时间：2026-12-13。
+
+## 1. 为什么需要这个
+
+Heyao Launcher 使用自己注册的 Azure 应用（公共客户端）走 OAuth 2.0 登录微软账号。微软登录、Xbox 认证、XSTS 授权这三步都能通过，但最后一步会被 Minecraft 服务端拒绝：
+
+```json
+POST https://api.minecraftservices.com/authentication/login_with_xbox
+403 Forbidden
+{
+  "path" : "/authentication/login_with_xbox",
+  "errorMessage" : "Invalid app registration, see https://aka.ms/AppRegInfo for more information"
+}
+```
+
+`aka.ms/AppRegInfo` 指向 Minecraft 帮助站的“应用登记”说明。结论：**Minecraft 服务端只接受 Mojang 批准过的 client id**，自建的 Azure 应用即使配置完全正确（公共客户端、`http://localhost` 回环回调、`allowPublicClient = true`、个人账户、`XboxLive.signin offline_access` 作用域）也会被 403 拒绝。
+
+表现是：登录网页明明显示“网页登录成功”，紧接着启动器报“登录失败”；而且因为认证没有走完，新的 refresh token 不会写进档案，于是**每次启动游戏都会重新要求登录**（旧 token 还会报 `invalid_grant - AADSTS70000 ... issued for a different client id`）。
+
+## 2. 现有应用信息（填表时直接用）
+
+| 字段 | 值 |
+| --- | --- |
+| 应用显示名称 | `Heyao Launcher`（Azure 品牌与属性里可改成“和姚”，不影响申请） |
+| Application (client) ID | `e580093e-5013-4bc9-bb92-c07c20b259f5` |
+| 应用类型 | 公共客户端（Public client / 桌面应用） |
+| 受支持的帐户类型 | 仅个人 Microsoft 帐户（`PersonalMicrosoftAccount`，走 `/consumers` 端点） |
+| 重定向 URI | `http://localhost`（平台：移动和桌面应用程序；运行时是 `http://localhost:<随机端口>/`，RFC 8252 回环） |
+| 允许公共客户端流 | 是（`allowPublicClient = true`） |
+| 作用域 | `XboxLive.signin`、`offline_access` |
+| 官网 / 源码 | <https://github.com/heyao7080/HeyaoLauncher> |
+| 分发方式 | GitHub Releases 免费分发（开源，无付费、无广告） |
+| 隐私声明 | <https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/PRIVACY.md> |
+| 使用条款 | <https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/TERMS.md> |
+| 联系方式 | <https://github.com/heyao7080/HeyaoLauncher/issues> |
+
+## 3. 提交流程
+
+1. 打开 <https://aka.ms/AppRegInfo>（会跳转到 `help.minecraft.net` 上的应用登记说明页；**国内网络可能打不开，需要代理**）。
+2. 按页面上的表单 / 说明提交申请。2025 年后的表单通常要求：
+   - 应用名称与 client id；
+   - 应用用途、目标用户、分发渠道；
+   - 官网 / 源码地址、隐私声明与使用条款链接；
+   - 数据收集与存储说明（是否保存令牌、是否上传用户数据）；
+   - 安全措施（PKCE、回环回调、无客户端密钥、传输加密）；
+   - 联系人邮箱（建议用一个能长期收信的邮箱，不要用 `noreply`）。
+3. 提交后按邮件回复补充材料。审核周期官方没有承诺，几天到数周都出现过。
+
+## 4. 填报文本（可直接复制粘贴，英文表单用 A，中文说明用 B）
+
+### A. English（建议直接粘进英文表单）
+
+**App name / Client ID**
+> Heyao Launcher — client id `e580093e-5013-4bc9-bb92-c07c20b259f5`
+
+**What does your application do?**
+> Heyao Launcher is an open-source, personal-use Minecraft: Java Edition launcher for Windows, forked from the open-source PCL CE project (Apache-2.0). It lets the user sign in with their own Microsoft account, start the game with that account, and manage local game instances. It is not a commercial product, has no paid tiers, no advertising, and no telemetry.
+
+**How is it distributed?**
+> Free of charge via GitHub Releases: https://github.com/heyao7080/HeyaoLauncher/releases
+
+**How do users authenticate?**
+> OAuth 2.0 authorization code flow with PKCE over a loopback redirect (`http://localhost:<random port>/`, RFC 8252), and the device code flow as a fallback. Only the `XboxLive.signin` and `offline_access` scopes are requested. No client secret is used (public client, `allowPublicClient = true`). The app then exchanges the token through Xbox Live (user.auth.xboxlive.com), XSTS (`rp://api.minecraftservices.com/`), and `api.minecraftservices.com/authentication/login_with_xbox`.
+
+**What data do you collect or store?**
+> No telemetry and no server-side storage. The Microsoft refresh token, Minecraft access token and the selected profile are stored only on the user's own machine, encrypted with Windows DPAPI (`%APPDATA%\HeyaoLauncher\UserKey.bin`). Passwords are never seen or stored by the application. The launcher does not upload game data, logs or account information anywhere.
+
+**Why do you need an approved app registration?**
+> Because `login_with_xbox` currently returns `403 Invalid app registration` for self-registered Azure apps, so users of this launcher cannot sign in to Minecraft, even though Microsoft/Xbox/XSTS sign-in succeeds.
+
+**Contact**
+> GitHub Issues: https://github.com/heyao7080/HeyaoLauncher/issues
+
+### B. 中文要点（如果表单/联系人是中文环境）
+
+- **应用性质**：个人开发、开源、免费、无商业化、无遥测。
+- **用途**：仅用于用户本人用自己购买的 Minecraft Java 版账号登录并启动游戏。
+- **认证方式**：OAuth 2.0 + PKCE + 回环回调（`http://localhost`），设备代码流程作兜底；不使用客户端密钥。
+- **数据**：不收集用户数据；refresh token 与访问令牌仅保存在本机，DPAPI 加密；无服务端存储。
+- **分发**：GitHub Releases，源码公开。
+- **问题**：`login_with_xbox` 返回 403 `Invalid app registration`，请求把该 client id 加入 Minecraft 服务的允许列表。
+
+## 5. 批准后怎么验证
+
+1. 用同一个 client id 重跑一次设备代码端点，确认能拿到 `user_code`（只说明应用可用，不代表批准生效）：
+
+   ```powershell
+   Invoke-RestMethod -Method Post `
+     -Uri 'https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode' `
+     -Body @{ client_id = 'e580093e-5013-4bc9-bb92-c07c20b259f5'; scope = 'XboxLive.signin offline_access' } `
+     -ContentType 'application/x-www-form-urlencoded'
+   ```
+
+2. 在启动器里点一次「启动游戏」并完成微软登录。日志（`PCL\Log\Launch-*.log`）里应看到：
+
+   ```
+   login_with_xbox  → 200
+   entitlements/mcstore → 200
+   minecraft/profile → 200
+   ```
+
+   如果仍是 403 且正文含 `Invalid app registration`，说明还没生效（可能有缓存，等一会儿再试）。
+
+## 6. 批准之前的替代方案
+
+- **离线验证档案**：启动页 → 选择档案 → 新建档案 → 离线验证 → 玩家 ID（3–16 位字母/数字/下划线）。单机、局域网、离线服可用；正版服（online-mode）不可用。
+- **正版继续用 PCL CE 官方版**（它使用已批准的 client id），Heyao Launcher 作为离线/单机启动器并存。
+
+## 7. 备注
+
+- 构建时注入 `PCL_MS_CLIENT_ID` 环境变量只是把 client id 交给启动器，**不会**绕过 Mojang 的批准要求。
+- `Invalid app registration` 与账号本身无关：同一个账号在官方启动器 / 已批准的启动器里能正常登录，就说明账号没问题。

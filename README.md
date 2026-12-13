@@ -35,7 +35,7 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 - Minecraft 原版 / Fabric / Forge / NeoForge / Quilt / LiteLoader 等安装
 - 整合包安装、模组 / 资源包 / 光影 / 存档管理
 - 多版本实例隔离、实例图标与分类
-- 微软正版登录、离线登录、第三方认证（**公开仓库不含客户端配置**，构建时用 `PCL_*` 环境变量注入后可用）
+- 微软正版登录、离线登录、第三方认证（公开仓库不含客户端配置；**注意：自建 Azure 应用会被 Minecraft 服务端以 `403 Invalid app registration` 拒绝，正版登录需要 Mojang 批准该应用，见 [`docs/MOJANG_APP_APPROVAL.md`](docs/MOJANG_APP_APPROVAL.md)**；在批准前请使用离线验证）
 - 多下载源与镜像加速、Java 自动搜索与下载
 - **版本下载 / 补全 / 整合包安装已解除地区限制**（上游在中国大陆时区会弹“该地区不可用”）
 - 联机大厅位于 **工具 → 联机大厅**，Natayark 登录、EasyTier 联机可直接使用

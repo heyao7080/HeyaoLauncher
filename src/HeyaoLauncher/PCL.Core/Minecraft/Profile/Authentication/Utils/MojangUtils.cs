@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -40,8 +40,32 @@ public static class MojangUtils
                 }
                 ), Encoding.UTF8, "application/json")
             ).SendAsync(cancellationToken: token).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
+        if (!response.IsSuccessStatusCode)
+            throw new IdentityModelAuthenticationException(
+                $"minecraft_login_{(int)response.StatusCode}",
+                await DescribeFailureAsync(response, "login_with_xbox", token).ConfigureAwait(false));
         return await response.AsJsonAsync<MojangResponse>(cancellationToken: token).ConfigureAwait(false);
+    }
+
+    /// <summary>把失败响应的状态码与正文拼进异常信息，便于定位 403 / 401 的具体原因。</summary>
+    private static async Task<string> DescribeFailureAsync(
+        HttpResponseMessage response,
+        string operation,
+        CancellationToken token)
+    {
+        string body;
+        try
+        {
+            body = await response.AsStringAsync(token).ConfigureAwait(false);
+        }
+        catch
+        {
+            body = string.Empty;
+        }
+
+        body = body.Trim();
+        if (body.Length > 800) body = body[..800] + "…";
+        return $"{operation} 返回 {(int)response.StatusCode} {response.StatusCode}：{(body.Length == 0 ? "<空>" : body)}";
     }
 
     /// <summary>
@@ -54,7 +78,10 @@ public static class MojangUtils
         using var response = await HttpRequest.Create(LicenseEndpoint)
             .WithAuthentication(profile.TokenType, profile.AccessToken)
             .SendAsync(cancellationToken: token).ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
+        if (!response.IsSuccessStatusCode)
+            throw new IdentityModelAuthenticationException(
+                $"minecraft_license_{(int)response.StatusCode}",
+                await DescribeFailureAsync(response, "entitlements/mcstore", token).ConfigureAwait(false));
         var result = await response.AsJsonAsync<JsonObject>(cancellationToken: token).ConfigureAwait(false);
         return result?["items"] is JsonArray items && items.Any(item =>
             item?["name"]?.ToString() is "product_minecraft" or "game_minecraft");
