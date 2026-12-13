@@ -240,6 +240,17 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 
 注意：`%APPDATA%\HeyaoLauncher\config.v1.json` 仍是各副本共享的跨版本配置，两个实例同时改设置会互相覆盖（最后写入者生效）。
 
+### 3.17 第三方登录的 OAuth 客户端 ID 可配置（LittleSkin 应用名）
+
+| 文件 | 改动 |
+| --- | --- |
+| `PCL.Core/App/Config.cs` | 新增 `Config.Launch.YggdrasilConnectClientId`（键 `LaunchYggdrasilConnectClientId`，默认空） |
+| `PCL.Core/Minecraft/Profile/Authentication/YggdrasilConnectProvider.cs` | 新增 `TryGetClientId`：内置服务器（LittleSkin）若配置了自定义 ID 就优先使用，否则回落到内置 ID（`1514`） |
+| `PCL.Launcher/Views/Pages/Launch/PageLoginAuth.axaml`、`PCL.Launcher/ViewModels/Launch/PageLoginAuthViewModel.cs` | OAuth 面板新增「OAuth 客户端 ID（可选）」输入框，输入即写入配置 |
+| `PCL.Localization/Languages/*.axaml` | 新增 `Launch.Account.Auth.OAuthClientId` 与 `.Hint` 两个键 |
+
+背景：LittleSkin 授权页显示的应用名，由 client id 在 LittleSkin 服务端注册的应用决定，客户端没有任何字段能覆盖；内置的 `1514` 是 PCL CE 注册的应用。要向 LittleSkin 申请一个自己的 OAuth 应用（LittleSkin 的 OIDC 不支持动态注册，`open.littleskin.cn/.well-known/openid-configuration` 里没有 `registration_endpoint`，站内也没有自助建应用入口），拿到 client id 后填进登录页的输入框即可让授权页显示自己的应用名。留空则继续使用内置 ID。
+
 ## 4. 版本号规则
 
 - 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.5`。

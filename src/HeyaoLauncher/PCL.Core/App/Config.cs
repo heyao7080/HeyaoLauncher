@@ -525,6 +525,12 @@ public static partial class Config
         [ConfigItem<string>("LaunchAdvanceGame", "", ConfigSource.Local)] public partial string GameArgs { get; set; }
 
         /// <summary>
+        /// 内置 Yggdrasil Connect 服务器（如 LittleSkin）使用的自定义 OAuth 客户端 ID，留空则使用内置 ID。
+        /// 授权页上显示的应用名由该 client id 在服务端注册的应用决定，启动器无法覆盖。
+        /// </summary>
+        [ConfigItem<string>("LaunchYggdrasilConnectClientId", "", ConfigSource.Local)] public partial string YggdrasilConnectClientId { get; set; }
+
+        /// <summary>
         /// 预启动指令。
         /// </summary>
         [ConfigItem<string>("LaunchAdvanceRun", "", ConfigSource.Local)] public partial string PreLaunchCommand { get; set; }

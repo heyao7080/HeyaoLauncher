@@ -1509,6 +1509,8 @@
     <sys:String x:Key="Launch.Account.Auth.ServerLabel">Authentication server: {0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.SelectServer">Select authentication server</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">Start OAuth login</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId">OAuth client ID (optional)</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId.Hint">Leave empty to use the built-in app. The name shown on the authorisation page is the app name registered for this client ID.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»  Use password login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»  Use OAuth login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.CloseBlocked">Your browser doesn't allow this page to close itself. Please close the tab manually.</sys:String>

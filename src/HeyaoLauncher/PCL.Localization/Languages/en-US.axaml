@@ -1550,6 +1550,8 @@
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Welcome">Welcome back, {0}!</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.ProfileFetchFailed">Failed to fetch user information. Please try signing in again.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">Start OAuth login</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId">OAuth client ID (optional)</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId.Hint">Leave empty to use the built-in app. The name shown on the authorization page is the app name registered for this client ID.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Password">Password</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Preset.LittleSkin">Preset - LittleSkin</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Register">Register</sys:String>

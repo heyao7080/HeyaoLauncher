@@ -1550,6 +1550,8 @@
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Welcome">欢迎回来，{0}！</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.ProfileFetchFailed">获取用户信息失败，请尝试重新登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">开始 OAuth 登录</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId">OAuth 客户端 ID（可选）</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId.Hint">留空则使用内置应用；授权页显示的应用名由该 OAuth 应用在服务端注册的名称决定</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Password">密码</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Preset.LittleSkin">预设 - LittleSkin</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Register">注册账号</sys:String>

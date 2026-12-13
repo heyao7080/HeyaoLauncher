@@ -30,6 +30,18 @@ public partial class PageLoginAuthViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool IsOAuthMode { get; set; }
 
+    /// <summary>
+    /// 内置 Yggdrasil Connect 服务器（LittleSkin）使用的自定义 OAuth 客户端 ID。
+    /// 留空则使用内置 ID；授权页显示的应用名由该应用在服务端注册的名称决定。
+    /// </summary>
+    [ObservableProperty]
+    public partial string OAuthClientId { get; set; } = Config.Launch.YggdrasilConnectClientId;
+
+    partial void OnOAuthClientIdChanged(string value)
+    {
+        Config.Launch.YggdrasilConnectClientId = value?.Trim() ?? string.Empty;
+    }
+
     public string LoginButtonText =>
         _isLoggingIn && _hasLoginProgress
             ? Lang.Number(_loginProgress, "P0")
@@ -272,7 +284,7 @@ public partial class PageLoginAuthViewModel : ViewModelBase
     private static string? GetClientId(string authServerUrl, JsonObject discoveryMetadata)
     {
         if (!Uri.TryCreate(authServerUrl, UriKind.Absolute, out var serverUri)) return null;
-        return YggdrasilConnectProvider.TryGetBuiltInClientId(
+        return YggdrasilConnectProvider.TryGetClientId(
             serverUri.Host,
             out var builtInClientId)
             ? builtInClientId

@@ -9,6 +9,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using PCL.Core.App;
 using PCL.Core.IO.Net;
 using PCL.Core.IO.Net.Http;
 using PCL.Core.Minecraft.IdentityModel;
@@ -46,7 +47,7 @@ public sealed class YggdrasilConnectProvider : IAuthenticateProvider
         var resolvedClientId = clientId;
         if (string.IsNullOrWhiteSpace(resolvedClientId) &&
             Uri.TryCreate(yggdrasilServer, UriKind.Absolute, out var serverUri) &&
-            TryGetBuiltInClientId(serverUri.Host, out var builtInClientId))
+            TryGetClientId(serverUri.Host, out var builtInClientId))
             resolvedClientId = builtInClientId;
 
         _options = new YggdrasilOptions
@@ -62,6 +63,27 @@ public sealed class YggdrasilConnectProvider : IAuthenticateProvider
     public static bool TryGetBuiltInClientId(string host, out string clientId)
     {
         var normalizedHost = host.Trim().TrimEnd('.');
+        return _BuiltInClientIds.TryGetValue(normalizedHost, out clientId!);
+    }
+
+    /// <summary>
+    /// 解析某个 Yggdrasil Connect 服务器实际使用的 OAuth 客户端 ID：
+    /// 内置服务器（如 LittleSkin）如果配置了自定义 ID 就优先用它，否则回落到内置 ID。
+    /// 授权页上显示的应用名由该 client id 在服务端注册的应用决定，启动器无法覆盖。
+    /// </summary>
+    public static bool TryGetClientId(string host, out string clientId)
+    {
+        var normalizedHost = host.Trim().TrimEnd('.');
+        if (_BuiltInClientIds.ContainsKey(normalizedHost))
+        {
+            var configured = Config.Launch.YggdrasilConnectClientId;
+            if (!string.IsNullOrWhiteSpace(configured))
+            {
+                clientId = configured.Trim();
+                return true;
+            }
+        }
+
         return _BuiltInClientIds.TryGetValue(normalizedHost, out clientId!);
     }
 

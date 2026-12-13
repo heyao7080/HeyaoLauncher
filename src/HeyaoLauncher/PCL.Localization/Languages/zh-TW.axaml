@@ -1509,6 +1509,8 @@
     <sys:String x:Key="Launch.Account.Auth.ServerLabel">驗證伺服器: {0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.SelectServer">選擇驗證伺服器</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">開始 OAuth 登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId">OAuth 用戶端 ID（選填）</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuthClientId.Hint">留空則使用內建應用；授權頁顯示的應用名由該 OAuth 應用在伺服器端註冊的名稱決定</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»   使用密碼登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»   使用 OAuth 登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.CloseBlocked">瀏覽器不允許此頁面自行關閉，請手動關閉此分頁。</sys:String>
