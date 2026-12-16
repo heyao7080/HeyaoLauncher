@@ -151,3 +151,21 @@ POST https://api.minecraftservices.com/authentication/login_with_xbox
 > Releases: https://github.com/heyao7080/HeyaoLauncher/releases
 >
 > No telemetry, no server-side user data; tokens are stored only on the user’s machine, encrypted with Windows DPAPI.
+
+## 9. 审批结果（2026-12-16）：未通过
+
+Mojang Enforcement 的回复：本批提交「未达到要求的标准，未加入 allow list」。邮件列出审核标准，逐条对照本项目：
+
+| 标准 | 本项目的情况 |
+| --- | --- |
+| 必须先验证 Minecraft 所有权才能进入游戏；**离线 / 本地用户名档案不得成为未验证用户绕过所有权的替代路径** | ❌ 启动器提供「离线验证」档案，且 README 明文宣传“离线登录” |
+| 不得使用替代认证服务、**authlib-injector 配置**、借用的应用 ID 等绕过认证/所有权/应用访问限制 | ❌ 保留「第三方验证 / LittleSkin（Yggdrasil Connect）」与 authlib-injector |
+| 不得绕过地域 / 访问限制 | ❌ README 明文写“解除版本下载 / 补全 / 整合包安装的地区限制” |
+| 不得分发或启用第三方披风 / 皮肤 | ⚠ LittleSkin 皮肤相关功能 |
+| 不得借 / 复用他人的已批准应用 ID | ⚠ 这条路同样被堵死（邮件原文明确禁止），以前设想的“向 PCL CE 要授权复用其 client id”无效 |
+
+结论：
+
+- **不改功能就重交同一个 AppID 没有意义**，也不会通过；重复提交不会加速。
+- 要让 Heyao Launcher 自己获批，必须做成一个“合规版”：仅微软登录 + 所有权校验，去掉离线档案、第三方认证（authlib-injector / LittleSkin）、地区限制解除，以及第三方披风相关功能，并且名字 / 图标 / 文案不暗示与 Mojang / Microsoft 有关联。即使这样改，审核仍不保证。
+- 现实用法：**正版用 PCL CE 官方版（已批准）或 HMCL**；Heyao Launcher 用离线档案当单机 / 整合包启动器（两者共用 `D:\Minecft\PCL CE\.minecraft`）。
