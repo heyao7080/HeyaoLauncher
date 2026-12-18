@@ -73,7 +73,7 @@
                                    HorizontalAlignment="Center"
                                    FontSize="12"
                                    Foreground="{DynamicResource SplashSubtleForeground}"
-                                   Text="1.0.8" />
+                                   Text="1.0.9" />
                     </StackPanel>
                 </StackPanel>
                 <Border Grid.Row="1"

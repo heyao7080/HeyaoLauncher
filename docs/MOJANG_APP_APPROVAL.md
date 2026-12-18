@@ -191,3 +191,13 @@ Mojang Enforcement 的回复：本批提交「未达到要求的标准，未加�
 ## 11. 结果：放弃申请（2026-12-18）
 
 AppID Review 未通过（见第 9 节），且个人使用需要离线验证与第三方验证（LittleSkin）。自 **1.0.8** 起关闭合规模式（`CompliancePolicy.MicrosoftOnly = false`），恢复 1.0.5 的离线 / 第三方登录与地区限制解除，不再重新提交 AppID Review。若将来再申请，按第 10 节改造清单重新打开合规模式即可。
+
+## 12. 重新申请（1.0.9 合规审核版 + 本地个人版双构建，2026-12-18）
+
+决定重新申请，采用「双构建」：
+
+- **仓库 / Release = 合规审核版（1.0.9）**：`CompliancePolicy.MicrosoftOnly = true`，只允许微软正版登录，禁用离线 / 第三方验证，保持上游地区限制——用于 AppID Review 的提交与审阅；
+- **本地个人版**（不在仓库 / 不发 Release）：编译时临时关闭合规开关（离线 + LittleSkin + 地区解锁 + 微软登录），与审核版共用同一个 AppID `e580093e-5013-4bc9-bb92-c07c20b259f5`；
+- 批准后，两个构建都能用正版登录（AppID 批准对 client id 生效），个人版同时保留离线 / LittleSkin。
+
+重新提交 AppID Review 时把 Justification 里的版本号改为 `1.0.9`（tag `v1.0.9`），其余照第 8 / 10 节；审核期间正版登录用 PCL CE 官方版，Heyao 用离线 / LittleSkin。

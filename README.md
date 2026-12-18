@@ -6,13 +6,13 @@
 
 > 这是个人定制构建，**不是** PCL 官方发布，也不由 PCL 社区维护。使用前请阅读文末的许可与免责声明。
 >
-> **版本说明**：1.0.6 / 1.0.7 曾按 Mojang AppID 审核要求做成“合规版”（仅微软登录、禁用离线/第三方）；因审核未通过，**自 1.0.8 起恢复个人构建**：离线验证、第三方验证（LittleSkin）与地区限制解除重新可用，不再申请 AppID。
+> **合规模式**（1.0.9 起，重新申请 AppID）：仓库与 Release 发布的是合规审核版——只支持微软正版登录（OAuth 登录 + Minecraft 所有权校验），禁用离线验证与第三方验证（authlib-injector / LittleSkin），并恢复上游地区限制，详见 [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md)。日常使用另在本地编译「个人版」（关闭合规开关，含离线 / LittleSkin / 地区解锁），两者共用同一 AppID；1.0.8 是短暂回退的个人版状态。
 
 ---
 
 ## 立即使用
 
-不想自己编译？直接下载 **[最新发布包](https://github.com/heyao7080/HeyaoLauncher/releases/latest)**（`HeyaoLauncher-1.0.8-win-x64.zip`，解压即用）。
+不想自己编译？直接下载 **[最新发布包](https://github.com/heyao7080/HeyaoLauncher/releases/latest)**（`HeyaoLauncher-1.0.9-win-x64.zip`，解压即用）。
 
 自己编译后双击：
 
@@ -32,14 +32,14 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 
 ## 功能
 
-功能来自 PCL CE 2.15.1（PCL2 的 C# 社区续作），未做功能删减，主要包括：
+功能来自 PCL CE 2.15.1（PCL2 的 C# 社区续作）。合规审核版移除了离线验证、第三方验证与地区限制解除，其余主要包括：
 
 - Minecraft 原版 / Fabric / Forge / NeoForge / Quilt / LiteLoader 等安装
 - 整合包安装、模组 / 资源包 / 光影 / 存档管理
 - 多版本实例隔离、实例图标与分类
-- 微软正版登录、离线登录、第三方认证（公开仓库不含客户端配置；**注意：自建 Azure 应用会被 Minecraft 服务端以 `403 Invalid app registration` 拒绝，正版登录需要 Mojang 批准该应用，见 [`docs/MOJANG_APP_APPROVAL.md`](docs/MOJANG_APP_APPROVAL.md)**；离线验证与第三方验证（LittleSkin）可直接使用）
+- **仅微软正版登录**（Microsoft OAuth 2.0 + PKCE + 回环回调，启动游戏前经 `/entitlements/mcstore` 校验所有权）；合规审核版不提供离线验证 / 本地用户名档案，也不提供第三方验证（authlib-injector / LittleSkin）。详见 [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md)。公开仓库不含客户端配置；自建 Azure 应用需经 Mojang 批准 AppID 后才能正版登录，见 [`docs/MOJANG_APP_APPROVAL.md`](docs/MOJANG_APP_APPROVAL.md)
 - 多下载源与镜像加速、Java 自动搜索与下载
-- **版本下载 / 补全 / 整合包安装已解除地区限制**（上游在中国大陆时区会弹“该地区不可用”）
+- 版本下载 / 补全 / 整合包安装**保持上游地区限制**（合规版不再解除）
 - 联机大厅位于 **工具 → 联机大厅**，Natayark 登录、EasyTier 联机可直接使用
 - 崩溃分析、日志查看
 - 自定义主页、主题、背景图与背景音乐
@@ -55,7 +55,7 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 | --- | --- | --- |
 | 产品名 | PCL CE / Plain Craft Launcher Community Edition | **Heyao Launcher** |
 | 程序集 / exe | `PCL.Launcher.exe` | `HeyaoLauncher.exe` |
-| 版本号 | 2.15.1（随上游） | **1.0.8**（独立版本线） |
+| 版本号 | 2.15.1（随上游） | **1.0.9**（独立版本线） |
 | 图标 | PCL CE 图标 | 自绘 H 字母图标（`tools/make_icon.py` 可重新生成） |
 | 窗口标题 / 标题栏 | PCL CE 标识 + CE 角标 | “Heyao Launcher”文字标识，隐藏 CE 角标 |
 | 关于页 | PCL CE 团队信息 | 保留原作者与社区署名，标注“基于 PCL CE %上游版本%” |
@@ -64,12 +64,12 @@ dist\HeyaoLauncher\HeyaoLauncher.exe
 | 单实例 / RPC | `PCLCE` 锁与 `PCLCE_RPC` 管道 | `HeyaoLauncher_RPC` 管道；单例锁**按数据目录隔离**，不同文件夹的多个版本可以同时运行 |
 | 遥测 | 可选（默认关闭） | **强制关闭**；不初始化 Sentry、不上报设备信息 |
 | “PCL CE 社区提示”卡片 | 启动页展示 | 已隐藏 |
-| 地区限制 | 中国大陆时区 + 系统地区命中时禁止版本下载/补全/整合包安装 | **已解除**，可正常下载与安装 |
+| 地区限制 | 中国大陆时区 + 系统地区命中时禁止版本下载/补全/整合包安装 | **保持上游限制**（合规版不解除） |
 | 联机大厅位置 | 顶部“工具”页 | **工具 → 联机大厅** |
 | 顶部标签顺序 | 启动 / 下载 / 设置 / 工具 | **启动 / 下载 / 工具 / 设置** |
 | 工具 / 设置内容 | 工具：大厅 + 工具箱 + 关于；设置：游戏 / 启动器设置 | **工具：游戏 / 启动器设置 + 联机大厅；设置：工具箱 + 关于** |
 | 软件信息 / 更新 / 反馈 / 日志 | 设置 → 关于 | **设置 → 关于** |
-| Natayark / 微软登录 / 大厅服务器 | 需构建时由 CI 注入密钥，否则登录与大厅不可用 | 公开仓库同样**不含密钥**，用 `PCL_*` 环境变量注入；本地个人构建可自行填入 |
+| Natayark / 微软登录 / 大厅服务器 | 需构建时由 CI 注入密钥，否则登录与大厅不可用 | 公开仓库同样**不含密钥**，用 `PCL_*` 环境变量注入；合规版只保留微软正版登录这一种身份验证 |
 | “重启以应用更新”按钮 | 更新后显示 | 已隐藏（本项目无在线更新） |
 | 启动画面 | 无，直接进入主界面 | **显示 Logo / 名称 / 版本号卡片**，主窗体就绪后交叉淡出 |
 | 新版本游戏语言 | 写入 `options.txt` 带 UTF-8 BOM，Minecraft 忽略 `lang`，界面变英文且后续一直英文 | **无 BOM 写入 + 首次启动强制启动器语言**，旧文件自动修复 |

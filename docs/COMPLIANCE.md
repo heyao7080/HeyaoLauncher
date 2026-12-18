@@ -1,6 +1,8 @@
-> **适用版本变更（2026-12-18）**：AppID 申请未通过；自 **1.0.8** 起合规模式已关闭（`CompliancePolicy.MicrosoftOnly = false`），离线验证 / 第三方验证 / 地区限制已恢复。本文档仅描述 1.0.6–1.0.7 的合规形态，1.0.8 及以后**不再适用**。\n\n# 合规说明（Compliance Statement）
+> **适用版本**：1.0.9 起（`CompliancePolicy.MicrosoftOnly = true`，仓库与 Release 的合规审核版）。1.0.8 曾短暂回退为个人版；日常使用的「个人版」在本地编译（关闭合规开关），不进仓库 / 不发 Release。
 
-适用对象：Heyao Launcher 1.0.6 及以后的发布包（`CompliancePolicy.MicrosoftOnly = true`）。
+# 合规说明（Compliance Statement）
+
+适用对象：Heyao Launcher 1.0.9 及以后的**合规审核版**（`CompliancePolicy.MicrosoftOnly = true`）。本地个人版不适用。
 
 更新时间：2026-12-18
 
@@ -42,5 +44,4 @@ Heyao Launcher 是一个**独立的第三方** Minecraft: Java 版启动器，�
 
 ## 6. 版本说明
 
-- 1.0.3–1.0.5 为早期个人定制构建，包含离线验证 / 第三方验证 / 地区限制解除等功能，**从未获批 AppID**，请勿用于任何合规用途；
-- 1.0.6 起为合规版，功能范围以上述为准。
+- 1.0.3–1.0.5、1.0.8 为个人定制构建，包含离线验证 / 第三方验证 / 地区限制解除等功能，从未获批 AppID；\n- 1.0.6、1.0.7、1.0.9 起为合规审核版，功能范围以上述为准。
