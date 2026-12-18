@@ -253,10 +253,11 @@ System.IO.IOException: 客户端没有所需的特权。 : '...\26.3-LabyMod_50.
 
 ## 4. 版本号规则
 
-- 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.6`。
+- 本项目的版本线从 `1.0.0` 开始，表示“个人定制版”的迭代，不跟随 PCL CE 的 2.x；当前为 `1.0.7`。
 - `1.0.4` 与 `1.0.3` 的最终构建**功能完全一致**，只把版本号 / tag / release 三者对齐（`v1.0.3` 的 tag 停在旧提交上，产物则来自更晚的提交）。
 - `1.0.5` 起包含两项行为改动：软件更新页改为“手动下载”页（见 3.15），单例锁按数据目录隔离（见 3.16）。
 - `1.0.6` 起为**合规版**：开启 `CompliancePolicy.MicrosoftOnly`，只允许微软正版验证（OAuth 登录 + Minecraft 所有权校验），禁用离线验证与第三方验证（authlib-injector / Yggdrasil Connect），恢复上游地区限制；详见 `docs/COMPLIANCE.md`。
+- `1.0.7` 修复启动体验：启动中取消立即生效（同时中止 4 个登录加载器，Waiting 态加载器也可中止）；`403 Invalid app registration` 明确提示为「当前 AppID 尚未获 Mojang 批准，正版登录暂不可用」且本次运行内不重复走设备码登录；失败/取消后不再弹回档案选择页。
 - 需要同时改两处，否则关于页和更新比较会不一致：
   1. `src/HeyaoLauncher/PCL.Launcher/PCL.Launcher.csproj`：`<Version>`、`<AssemblyVersion>`、`<FileVersion>`、`<InformationalVersion>`
   2. `src/HeyaoLauncher/PCL.Launcher/Resources/metadata.json`：`version.base`、`version.code`（`upstream` 保持当前所基于的 PCL CE 版本）
