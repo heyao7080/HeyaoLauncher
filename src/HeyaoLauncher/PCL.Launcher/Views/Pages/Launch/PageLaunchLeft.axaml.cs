@@ -291,8 +291,8 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
     public void PageChangeToLogin()
     {
         ViewModel.EndLaunching();
-        if (FindLoginPage(_loginPageCurrent) is null)
-            RefreshPage(false);
+        // 每次回到登录区都按当前档案重新判定该显示哪一页：已选档案时显示账号页，未选时才显示档案选择页。
+        RefreshPage(false);
         if (FindLoginPage(_loginPageCurrent) is ILoginPage loginPage)
             loginPage.Reload();
         _panInput.IsHitTestVisible = false;

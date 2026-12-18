@@ -2278,6 +2278,8 @@
     <sys:String x:Key="Minecraft.Launch.Login.Failed">Login failed</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Hint">Login hint</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.IKnow">I see</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.AppNotApproved.Title">Microsoft sign-in unavailable</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.AppNotApproved.Message">This AppID has not been approved by Mojang yet, so Microsoft sign-in is unavailable.&#xA;Once approved, restart the launcher and sign in normally. See docs/COMPLIANCE.md.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.Message">During login, please select {0}Other Sign-in Methods{1}, then select {0}Use My Password{1}.&#xA;If this option is not available, please select {0}Set Password{1}, then log in after setting it up.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.Relogin">Log in again</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.SetPassword">Set password</sys:String>

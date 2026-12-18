@@ -41,14 +41,28 @@ public static class MojangUtils
                 ), Encoding.UTF8, "application/json")
             ).SendAsync(cancellationToken: token).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
+        {
+            var failure = await ReadFailureAsync(response, "login_with_xbox", token).ConfigureAwait(false);
+            if ((int)response.StatusCode == 403
+                && failure.Body.Contains("Invalid app registration", StringComparison.OrdinalIgnoreCase))
+            {
+                PCL.Core.App.CompliancePolicy.AppIdNotApproved = true;
+                throw new IdentityModelAuthenticationException(
+                    "minecraft_app_not_approved",
+                    "当前 AppID 尚未获 Mojang 批准，正版登录暂不可用。" + Environment.NewLine + failure.Description);
+            }
             throw new IdentityModelAuthenticationException(
                 $"minecraft_login_{(int)response.StatusCode}",
-                await DescribeFailureAsync(response, "login_with_xbox", token).ConfigureAwait(false));
+                failure.Description);
+        }
+
         return await response.AsJsonAsync<MojangResponse>(cancellationToken: token).ConfigureAwait(false);
     }
 
-    /// <summary>把失败响应的状态码与正文拼进异常信息，便于定位 403 / 401 的具体原因。</summary>
-    private static async Task<string> DescribeFailureAsync(
+    /// <summary>
+    /// 把失败响应的状态码与正文拼成便于定位的说明，并同时返回原始正文用于识别错误类型。
+    /// </summary>
+    private static async Task<(string Body, string Description)> ReadFailureAsync(
         HttpResponseMessage response,
         string operation,
         CancellationToken token)
@@ -64,8 +78,10 @@ public static class MojangUtils
         }
 
         body = body.Trim();
-        if (body.Length > 800) body = body[..800] + "…";
-        return $"{operation} 返回 {(int)response.StatusCode} {response.StatusCode}：{(body.Length == 0 ? "<空>" : body)}";
+        var clipped = body.Length > 800 ? body[..800] + "…" : body;
+        return (
+            body,
+            $"{operation} 返回 {(int)response.StatusCode} {response.StatusCode}：{(clipped.Length == 0 ? "<空>" : clipped)}");
     }
 
     /// <summary>
@@ -81,7 +97,7 @@ public static class MojangUtils
         if (!response.IsSuccessStatusCode)
             throw new IdentityModelAuthenticationException(
                 $"minecraft_license_{(int)response.StatusCode}",
-                await DescribeFailureAsync(response, "entitlements/mcstore", token).ConfigureAwait(false));
+                (await ReadFailureAsync(response, "entitlements/mcstore", token).ConfigureAwait(false)).Description);
         var result = await response.AsJsonAsync<JsonObject>(cancellationToken: token).ConfigureAwait(false);
         return result?["items"] is JsonArray items && items.Any(item =>
             item?["name"]?.ToString() is "product_minecraft" or "game_minecraft");

@@ -212,6 +212,28 @@ public sealed class ProfileUiBridge : IProfileUi
         return true;
     }
 
+    /// <summary>AppID 尚未获 Mojang 批准（403 Invalid app registration）：给出明确提示，而不是笼统的“登录失败”。</summary>
+    public bool HandleMinecraftAppNotApprovedError(
+        IdentityModelAuthenticationException exception)
+    {
+        if (!string.Equals(
+                exception.Error,
+                "minecraft_app_not_approved",
+                StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        _ = DialogService.Instance.ShowAsync(
+            new TextDialogRequest
+            {
+                Title = Lang.Text("Minecraft.Launch.Login.AppNotApproved.Title"),
+                Content = Lang.Text("Minecraft.Launch.Login.AppNotApproved.Message"),
+                Buttons = DialogButtons.From(
+                    DialogButton.Create(Lang.Text("Minecraft.Launch.Login.IKnow"))),
+                IsWarn = true
+            });
+        return true;
+    }
+
     public bool HandleMicrosoftCreateProfileError(
         IdentityModelAuthenticationException exception)
     {

@@ -15,4 +15,10 @@ public static class CompliancePolicy
 
     public static bool IsProfileAlowed(ProfileType type) =>
         !MicrosoftOnly || type == ProfileType.Microsoft;
+
+    /// <summary>
+    /// 本次运行中是否已经确认过 AppID 尚未获 Mojang 批准（403 Invalid app registration）。
+    /// 置位后，后续的启动/登录不再重复走设备码登录流程与浏览器，直接给出明确提示；重启启动器可重新尝试。
+    /// </summary>
+    public static bool AppIdNotApproved { get; set; }
 }

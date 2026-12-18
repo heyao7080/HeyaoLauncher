@@ -143,6 +143,7 @@ public static partial class GameLaunch
         catch (IdentityModelAuthenticationException ex)
             when (LoginProfile.HandleMicrosoftXstsError(ex)
                   || LoginProfile.HandleMicrosoftNotOwnedError(ex)
+                  || LoginProfile.HandleMinecraftAppNotApprovedError(ex)
                   || LoginProfile.HandleMicrosoftCreateProfileError(ex))
         {
             throw new UserAlreadyNotifiedException(ex);

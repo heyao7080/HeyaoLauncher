@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualBasic.CompilerServices;
+using Microsoft.VisualBasic.CompilerServices;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils;
 
@@ -226,7 +226,7 @@ public static partial class Loading
 
         public override void Abort()
         {
-            if (State != LoadState.Loading)
+            if (State is not (LoadState.Loading or LoadState.Waiting))
                 return;
             lock (lockState)
             {

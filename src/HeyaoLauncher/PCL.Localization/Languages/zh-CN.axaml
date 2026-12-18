@@ -2278,6 +2278,8 @@
     <sys:String x:Key="Minecraft.Launch.Login.Failed">登录失败</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.Hint">登录提示</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.IKnow">我知道了</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.AppNotApproved.Title">正版登录暂不可用</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Login.AppNotApproved.Message">当前 AppID 尚未获 Mojang 批准，正版登录暂不可用。&#xA;审核通过后重新启动即可正常登录；说明见 docs/COMPLIANCE.md。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.Message">请在登录时选择 {0}其他登录方法{1}，然后选择 {0}使用我的密码{1}。&#xA;如果没有该选项，请选择 {0}设置密码{1}，设置完毕后再登录。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.Relogin">重新登录</sys:String>
     <sys:String x:Key="Minecraft.Launch.Login.PasswordRequired.SetPassword">设置密码</sys:String>

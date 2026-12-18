@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.App;
@@ -50,14 +50,24 @@ public sealed class MicrosoftProvider(
     public async Task<AuthenticationResult> AuthenticateAsync(AuthenticationRequest request, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(request);
+        if (CompliancePolicy.AppIdNotApproved)
+            throw new IdentityModelAuthenticationException(
+                "minecraft_app_not_approved",
+                "当前 AppID 尚未获 Mojang 批准，正版登录暂不可用。重新启动启动器后可重新尝试。");
         var oauth = await _CreateCommand(request).ExecuteAsync(token).ConfigureAwait(false);
         return await exchanger.ExchangeAsync(oauth, token).ConfigureAwait(false);
     }
 
-    public Task<AuthenticationResult> RefreshAsync(McProfile profile, CancellationToken token) =>
-        string.IsNullOrWhiteSpace(profile.RefreshToken)
+    public Task<AuthenticationResult> RefreshAsync(McProfile profile, CancellationToken token)
+    {
+        if (CompliancePolicy.AppIdNotApproved)
+            throw new IdentityModelAuthenticationException(
+                "minecraft_app_not_approved",
+                "当前 AppID 尚未获 Mojang 批准，正版登录暂不可用。重新启动启动器后可重新尝试。");
+        return string.IsNullOrWhiteSpace(profile.RefreshToken)
             ? throw new IdentityModelAuthenticationException("invalid_grant", "Microsoft refresh token is empty.")
             : AuthenticateAsync(new AuthenticationRequest { RefreshToken = profile.RefreshToken }, token);
+    }
 
     public async Task<bool> ValidateAsync(McProfile profile, CancellationToken token) =>
         !profile.IsExpired && !string.IsNullOrWhiteSpace(profile.AccessToken)

@@ -19,6 +19,7 @@ public interface IProfileUi
     bool HandleMicrosoftXstsError(IdentityModelAuthenticationException exception);
     bool HandleMicrosoftNotOwnedError(IdentityModelAuthenticationException exception);
     bool HandleMicrosoftCreateProfileError(IdentityModelAuthenticationException exception);
+    bool HandleMinecraftAppNotApprovedError(IdentityModelAuthenticationException exception);
 }
 
 public static class LoginProfile
@@ -59,5 +60,10 @@ public static class LoginProfile
     public static bool HandleMicrosoftCreateProfileError(IdentityModelAuthenticationException ex)
     {
         return Current?.HandleMicrosoftCreateProfileError(ex) ?? false;
+    }
+
+    public static bool HandleMinecraftAppNotApprovedError(IdentityModelAuthenticationException ex)
+    {
+        return Current?.HandleMinecraftAppNotApprovedError(ex) ?? false;
     }
 }

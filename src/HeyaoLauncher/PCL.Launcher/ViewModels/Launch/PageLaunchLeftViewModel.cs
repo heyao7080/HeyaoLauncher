@@ -381,6 +381,11 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
         if (GameLaunch.mcLaunchLoaderReal is null)
             return;
         GameLaunch.mcLaunchLoaderReal.Abort();
+        // 登录阶段（等待设备码输入 / 令牌刷新）不在启动组合器里独立超时，必须一起中止，取消才会立刻生效。
+        GameLaunch.mcLoginLoader.Abort();
+        GameLaunch.mcLoginMsLoader.Abort();
+        GameLaunch.mcLoginAuthLoader.Abort();
+        GameLaunch.mcLoginLegacyLoader.Abort();
         GameLaunch.McLaunchLog("已取消启动");
         try
         {
