@@ -31,8 +31,7 @@ public sealed class RestrictedFeaturesBridge : IRestrictedFeatures
 
     private static RegionAssessment _Assess()
     {
-        // Heyao Launcher 个人构建：解除上游针对特定地区的 Minecraft 下载/补全限制。
-        // 上游通过时区 + 系统地区双重判断，命中后禁止版本下载、补全和整合包安装。
-        return new RegionAssessment(RegionClassification.Other, "personal-build");
+        // 合规模式：恢复上游地区限制判定（时区 + 系统地区均为中国大陆时，阻止版本下载 / 补全 / 整合包安装）。
+        return RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals());
     }
 }

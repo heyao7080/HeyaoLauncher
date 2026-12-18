@@ -51,6 +51,9 @@ public static partial class Libraries
 
     private static DownloadFile? _GetAuthlibInjectorFile()
     {
+        // 合规模式：不使用 authlib-injector（第三方验证已禁用），也不再下载它的启动器。
+        if (CompliancePolicy.MicrosoftOnly)
+            return null;
         var authlibTargetFile = Path.Combine(
             LauncherPaths.PureAsciiDirectory,
             "authlib-injector.jar");

@@ -76,6 +76,7 @@ public partial class ProfileService
             if (_TryLoad(rawProfile))
             {
                 _EnsureProfileIds();
+                _EnforceCompliance();
                 Save();
                 return;
             }
@@ -89,6 +90,7 @@ public partial class ProfileService
             if (_TryLoad(configured))
             {
                 _EnsureProfileIds();
+                _EnforceCompliance();
                 return;
             }
             Context.Error("档案配置格式无效；为避免覆盖原始凭据，本次不会保存档案配置。");
@@ -105,6 +107,29 @@ public partial class ProfileService
             return;
         }
         _profiles.LoadFromString(migrated ?? "{\"lastUsed\":-1,\"profiles\":[]}");
+        _EnforceCompliance();
+        Save();
+    }
+
+    /// <summary>
+    /// 合规模式：从已加载的档案集合里剔除离线 / 第三方验证档案，
+    /// 并把当前选择切换到仍然合法的微软档案（没有合法档案时取消选择）。
+    /// </summary>
+    private static void _EnforceCompliance()
+    {
+        if (!CompliancePolicy.MicrosoftOnly || !IsLoaded) return;
+        var removed = 0;
+        foreach (var profile in Profiles.ToList())
+            if (!CompliancePolicy.IsProfileAlowed(profile.ProfileType))
+            {
+                _profiles.Delete(profile);
+                removed++;
+            }
+
+        if (removed == 0) return;
+        Context.Warn($"[合规模式] 已移除 {removed} 个非微软验证档案（仅允许微软正版验证）");
+        if (Current is null || !CompliancePolicy.IsProfileAlowed(Current.ProfileType))
+            Select(Profiles.FirstOrDefault(p => CompliancePolicy.IsProfileAlowed(p.ProfileType)));
         Save();
     }
 
@@ -162,6 +187,10 @@ public partial class ProfileService
         McProfile? existing, bool select, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(request);
+        if (!CompliancePolicy.IsProfileAlowed(profileType))
+            throw new IdentityModelAuthenticationException(
+                "compliance_microsoft_only",
+                "本构建为合规版：只支持微软正版验证，离线验证与第三方验证已禁用。");
         _EnsureLoaded();
 
         var canUseExisting = existing?.ProfileType == profileType;

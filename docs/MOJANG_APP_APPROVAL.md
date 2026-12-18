@@ -169,3 +169,21 @@ Mojang Enforcement 的回复：本批提交「未达到要求的标准，未加�
 - **不改功能就重交同一个 AppID 没有意义**，也不会通过；重复提交不会加速。
 - 要让 Heyao Launcher 自己获批，必须做成一个“合规版”：仅微软登录 + 所有权校验，去掉离线档案、第三方认证（authlib-injector / LittleSkin）、地区限制解除，以及第三方披风相关功能，并且名字 / 图标 / 文案不暗示与 Mojang / Microsoft 有关联。即使这样改，审核仍不保证。
 - 现实用法：**正版用 PCL CE 官方版（已批准）或 HMCL**；Heyao Launcher 用离线档案当单机 / 整合包启动器（两者共用 `D:\Minecft\PCL CE\.minecraft`）。
+
+## 10. 合规版（1.0.6）改造清单
+
+按拒绝邮件里的标准逐条整改，目标是在重新提交前让仓库/发布包只描述并实现合规行为：
+
+| 标准 | 整改 | 代码位置 |
+| --- | --- | --- |
+| 仅微软认证 + 所有权校验；离线档案不得成为绕过路径 | 新增 \"合规模式\" 开关，禁止离线验证；新建档案只保留微软正版验证；历史离线档案加载时被剔除 | \PCL.Core/App/CompliancePolicy.cs\、\ProfileService.Load/_EnforceCompliance/AuthenticateAsync\、\PageLoginProfileViewModel.CreateProfileAsync\ |
+| 不使用 authlib-injector / 第三方认证服务 | 禁止第三方验证（Yggdrasil Connect / LittleSkin）；不再下载 authlib-injector.jar | \CompliancePolicy\、\ProfileService\、\PCL.Launcher.Core/Minecraft/Library/Net.cs\ |
+| 不绕过地区 / 访问限制 | 恢复上游 \RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals())\ 判定 | \PCL.Launcher/UI/Bridges/RestrictedFeaturesBridge.cs\ |
+| 披风 | 仅通过官方 Microsoft 档案 API 显示 / 修改登录账号本人的官方皮肤与披风；不提供第三方披风 | 原有 \MicrosoftProfileUi\ 路径；第三方档案已不可用 |
+| 准确可审阅的应用信息 | README 去除“解除地区限制 / 离线登录 / 第三方认证”宣传，新增 \docs/COMPLIANCE.md\（认证流程、所有权校验、数据、商标独立性、被禁功能清单） | \README.md\、\docs/COMPLIANCE.md\ |
+
+重新提交时：
+
+1. 发布 **1.0.6** 合规版（并且把 1.0.3–1.0.5 等含非合规功能的旧发布包从 Releases 移除，避免审核方仍看到可绕过认证的下载）；
+2. 用原 AppID（\e580093e-5013-4bc9-bb92-c07c20b259f5\）/ 原 Tenant 重新填 AppID Review；
+3. Justification 增加“Just so, this build was revised for compliance: only Microsoft OAuth sign-in with ownership verification; offline and third-party authentication (authlib-injector) are disabled; region restrictions are no longer bypased; see https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/COMPLIANCE.md”。

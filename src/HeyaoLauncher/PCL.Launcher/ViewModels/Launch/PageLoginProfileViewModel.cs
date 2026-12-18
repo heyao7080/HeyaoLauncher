@@ -83,7 +83,8 @@ public partial class PageLoginProfileViewModel : ViewModelBase
     {
         try
         {
-            var includeOthers = PageInstanceSetupViewModel.CanCreateOtherProfile();
+            var includeOthers = !CompliancePolicy.MicrosoftOnly
+                && PageInstanceSetupViewModel.CanCreateOtherProfile();
             var options = new List<DialogOption>
             {
                 new()
