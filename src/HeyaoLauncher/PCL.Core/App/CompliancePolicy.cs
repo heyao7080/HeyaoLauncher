@@ -3,15 +3,15 @@ using PCL.Core.Minecraft.Profile.Models;
 namespace PCL.Core.App;
 
 /// <summary>
-/// 合规模式（面向 Mojang AppID 审核的精简形态）。
-/// 开启后：只允许微软正版验证（必须完成 Microsoft OAuth 登录并通过 Minecraft 所有权校验才能启动游戏），
-/// 禁用离线验证（本地用户名）与第三方验证（authlib-injector / Yggdrasil Connect），
-/// 也不再解除地区限制。未通过微软身份验证的档案不会出现在档案列表里，也无法用于启动。
+/// 合规模式开关（曾用于 1.0.6 / 1.0.7 的 Mojang AppID 审核精简形态）。
+/// 由于 AppID 申请未通过且个人使用需要离线验证 / 第三方验证（LittleSkin）与地区限制解除，
+/// 自 1.0.8 起关闭（<see cref="MicrosoftOnly" /> = false）：所有验证方式与原有个人构建行为恢复，不再申请 AppID。
+/// 打开后则只允许微软正版验证、禁用离线与第三方验证、并恢复上游地区限制。
 /// </summary>
 public static class CompliancePolicy
 {
-    /// <summary>开启后只接受 <see cref="ProfileType.Microsoft" /> 一种验证方式。</summary>
-    public static readonly bool MicrosoftOnly = true;
+    /// <summary>true 时只接受 <see cref="ProfileType.Microsoft" /> 一种验证方式（1.0.6/1.0.7 行为）；1.0.8 起为 false。</summary>
+    public static readonly bool MicrosoftOnly = false;
 
     public static bool IsProfileAlowed(ProfileType type) =>
         !MicrosoftOnly || type == ProfileType.Microsoft;

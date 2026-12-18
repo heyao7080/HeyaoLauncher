@@ -1,3 +1,4 @@
+using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.App.Region;
 using PCL.Core.UI.Hints;
@@ -31,7 +32,9 @@ public sealed class RestrictedFeaturesBridge : IRestrictedFeatures
 
     private static RegionAssessment _Assess()
     {
-        // 合规模式：恢复上游地区限制判定（时区 + 系统地区均为中国大陆时，阻止版本下载 / 补全 / 整合包安装）。
-        return RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals());
+        if (CompliancePolicy.MicrosoftOnly)
+            return RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals());
+        // 个人构建：解除上游针对特定地区的 Minecraft 下载 / 补全 / 整合包安装限制（1.0.5 的行为）。
+        return new RegionAssessment(RegionClassification.Other, "personal-build");
     }
 }

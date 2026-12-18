@@ -187,3 +187,7 @@ Mojang Enforcement 的回复：本批提交「未达到要求的标准，未加�
 1. 发布 **1.0.6** 合规版（并且把 1.0.3–1.0.5 等含非合规功能的旧发布包从 Releases 移除，避免审核方仍看到可绕过认证的下载）；
 2. 用原 AppID（\e580093e-5013-4bc9-bb92-c07c20b259f5\）/ 原 Tenant 重新填 AppID Review；
 3. Justification 增加“Just so, this build was revised for compliance: only Microsoft OAuth sign-in with ownership verification; offline and third-party authentication (authlib-injector) are disabled; region restrictions are no longer bypased; see https://github.com/heyao7080/HeyaoLauncher/blob/main/docs/COMPLIANCE.md”。
+
+## 11. 结果：放弃申请（2026-12-18）
+
+AppID Review 未通过（见第 9 节），且个人使用需要离线验证与第三方验证（LittleSkin）。自 **1.0.8** 起关闭合规模式（`CompliancePolicy.MicrosoftOnly = false`），恢复 1.0.5 的离线 / 第三方登录与地区限制解除，不再重新提交 AppID Review。若将来再申请，按第 10 节改造清单重新打开合规模式即可。

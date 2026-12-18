@@ -1,4 +1,4 @@
-# 合规说明（Compliance Statement）
+> **适用版本变更（2026-12-18）**：AppID 申请未通过；自 **1.0.8** 起合规模式已关闭（`CompliancePolicy.MicrosoftOnly = false`），离线验证 / 第三方验证 / 地区限制已恢复。本文档仅描述 1.0.6–1.0.7 的合规形态，1.0.8 及以后**不再适用**。\n\n# 合规说明（Compliance Statement）
 
 适用对象：Heyao Launcher 1.0.6 及以后的发布包（`CompliancePolicy.MicrosoftOnly = true`）。
 
